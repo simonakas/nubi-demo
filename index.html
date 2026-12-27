@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light"><title>Nubi · Bosque de aventuras</title>
+<style>
+:root{--ink:#302747;--muted:#776d86;--violet:#8e6dbf;--bg:#f4f1f8;--panel:#fff;--line:#e4deed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 ui-rounded,"Avenir Next",Arial,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid #5b42a3;outline-offset:3px}button:active{transform:scale(.97)}
+main{max-width:1070px;margin:auto;padding:30px 24px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:12px}
+.brand{font-size:clamp(20px,4vw,27px);letter-spacing:-.7px;font-weight:800}.brand span{color:#8f70bf}
+.tag{background:#e8e1f4;border-radius:20px;padding:7px 12px;font-size:12px;font-weight:700;color:#70599a;white-space:nowrap}
+.layout{display:grid;grid-template-columns: minmax(0,1.1fr) minmax(280px,.9fr);gap:38px;align-items:start}
+.device-wrap{text-align:center;min-width:0}
+.device{width:min(100%,472px);aspect-ratio:1;margin:7px auto 0;border-radius:20%;position:relative;background:linear-gradient(145deg,#d9c8f2 4%,#b49bdc 52%,#9275bb 100%);box-shadow:0 12px 0 #8469ae,0 17px 0 #6e5697,0 27px 37px rgba(67,48,105,.26),inset 0 2px 3px #f7efff,inset 0 -7px 13px #967bbd;padding:3.3%;container-type:inline-size}
+.bezel{height:100%;width:100%;border-radius:50%;background:#272136;padding:2.1%;box-shadow:0 0 0 1px #604d82,inset 0 0 8px #000;position:relative}
+.screen{position:relative;overflow:hidden;border-radius:50%;width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#fff5ff 1%,#f0e2f8 44%,#d7c7ed 100%);font-size:3.3cqw;color:#49345c;isolation:isolate}
+.screen:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 16% 20%,#fff8 0 1.4%,transparent 1.6%),radial-gradient(circle at 85% 47%,#fff9 0 1%,transparent 1.2%),radial-gradient(circle at 28% 62%,#fff8 0 1.3%,transparent 1.5%);z-index:-1}
+.status{position:absolute;top:7%;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:8px;font-size:3cqw;color:#78658e;font-weight:700}
+.status i{display:block;width:6px;height:6px;background:#9c85d1;border-radius:50%}
+.page{position:absolute;inset:0;display:none}.page.active{display:block}
+.greet{position:absolute;top:13%;width:100%;font-size:4.7cqw;font-weight:800;letter-spacing:-.2px;text-align:center}
+.pet-zone{position:absolute;top:22%;left:20%;width:60%;height:39%;display:flex;justify-content:center;align-items:center}
+.pet{position:relative;width:65%;height:76%;border:0;background:transparent;padding:0;animation:bob 3s ease-in-out infinite;isolation:isolate;outline-offset:4px}
+.pet:after{content:"";position:absolute;bottom:-13%;left:12%;width:76%;height:10%;border-radius:50%;background:#a68bb844;filter:blur(3px);z-index:-2}
+.ear{position:absolute;top:-18%;width:43%;height:51%;border-radius:60% 70% 40% 40%;background:linear-gradient(120deg,#d6b3ef,#a77bd5);box-shadow:inset 0 0 0 2px #caa3eb;z-index:-1}
+.ear.left{left:-3%;transform:rotate(-30deg)}.ear.right{right:-3%;transform:rotate(30deg)}
+.body{position:absolute;inset:0;border-radius:46% 46% 44% 44%;background:radial-gradient(ellipse at 36% 23%,#f5dafb 0%,#d7acf0 49%,#ac7bd7 100%);box-shadow:inset 0 -7px 13px #9f73c44d,0 5px 12px #8560b544;border:1px solid #b78ed6}
+.belly{position:absolute;left:23%;top:60%;width:54%;height:32%;border-radius:50%;background:#f5dcfd77}
+.eye{position:absolute;top:39%;width:13%;height:17%;border-radius:50%;background:#39244d;box-shadow:inset 1px 2px 0 #fff8;transition:height .25s,top .25s}.eye.left{left:25%}.eye.right{right:25%}
+.cheek{position:absolute;top:59%;width:15%;height:9%;background:#ef9cc8;border-radius:50%;opacity:.8}.cheek.left{left:13%}.cheek.right{right:13%}
+.mouth{position:absolute;top:56%;left:43%;width:14%;height:9%;border:2px solid #553969;border-top:0;border-radius:0 0 100% 100%}
+.leaf{position:absolute;top:-14%;left:47%;width:20%;height:20%;background:#a5cfa7;border-radius:85% 10% 85% 10%;transform:rotate(-25deg);box-shadow:inset 0 -3px 4px #6b9f82;z-index:2}
+.paw{position:absolute;bottom:-5%;width:25%;height:15%;background:#ba8cdd;border-radius:50%}.paw.left{left:12%;transform:rotate(-12deg)}.paw.right{right:12%;transform:rotate(12deg)}
+.pet.sleep .eye{top:48%;height:3%;box-shadow:none}.pet.sleep{animation:breathe 3s ease-in-out infinite}
+.pet.happy{animation:hop .65s ease-in-out 2}
+@keyframes bob{50%{transform:translateY(-5%)}}@keyframes breathe{50%{transform:scale(.96)}}@keyframes hop{50%{transform:translateY(-20%) rotate(-7deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.pet-message{position:absolute;top:64%;left:14%;right:14%;text-align:center;font-size:3.7cqw;font-weight:700;line-height:1.15;min-height:10%;display:flex;align-items:center;justify-content:center}
+.actions{position:absolute;top:74%;left:13%;right:13%;display:flex;justify-content:center;gap:2%;align-items:start}
+.action{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:32%;border:0;border-radius:25%;background:transparent;font-size:2.9cqw;font-weight:750;padding:0}
+.action .glyph{background:#fffafeea;border-radius:38%;width:10.4cqw;height:10.4cqw;display:grid;place-items:center;box-shadow:0 2px 5px #8a67ac25;font-size:5.6cqw}
+.action:active .glyph{background:#fff}
+.family-link{position:absolute;bottom:4.1%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:1% 3%;background:#6f4a96;border:0;color:white;border-radius:20px;font-size:3.0cqw;font-weight:700}
+.family-link:active{transform:translateX(-50%) scale(.97)}
+.fam-heading{position:absolute;top:14%;left:10%;right:10%;font-weight:800;font-size:5cqw;text-align:center}
+.fam-note{position:absolute;top:24%;left:13%;right:13%;text-align:center;font-size:3.1cqw;color:#765c8e}
+.fam-actions{position:absolute;top:35%;left:15%;right:15%;display:grid;gap:2.0cqw}
+.fam-actions button,.sos-actions button{border:0;border-radius:20px;padding:2.9cqw 2cqw;background:#fff9ff;font-size:3.5cqw;font-weight:700;line-height:1.1;box-shadow:0 2px 6px #82669d29}
+.fam-reply{position:absolute;top:72%;left:15%;right:15%;text-align:center;font-size:3.5cqw;font-weight:bold;line-height:1.1}
+.back{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);border:0;border-radius:20px;background:#6f4a96;color:#fff;padding:1% 4%;font-size:3cqw;font-weight:bold}
+.back:active{transform:translateX(-50%) scale(.97)}
+.sos-heading{position:absolute;top:22%;left:10%;right:10%;text-align:center;font-size:6cqw;font-weight:bold;color:#9e3855}
+.sos-detail{position:absolute;top:36%;left:15%;right:15%;text-align:center;font-size:4cqw;line-height:1.3}
+.sos-actions{position:absolute;top:59%;left:17%;right:17%;display:grid;gap:2cqw}
+.sos-actions button:first-child{background:#b34469;color:white}
+.hardware{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:30px}
+.hardware button{border:1px solid #b9a2c9;background:#fff;border-radius:18px;padding:9px 16px;font-weight:750;font-size:13px;color:#8f2f56}
+.hardware small{color:var(--muted);font-size:12px}
+.panel{display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:21px;padding:19px 21px;box-shadow:0 4px 14px #49326a08}
+.card h2{margin:0 0 11px;font-size:18px;letter-spacing:-.3px}.small{color:var(--muted);font-size:12px;line-height:1.45;margin:6px 0}
+.stat{display:grid;grid-template-columns:84px 1fr 36px;gap:8px;align-items:center;margin:10px 0;font-size:13px;font-weight:650}
+.track{height:9px;border-radius:15px;overflow:hidden;background:#eeeaf3}.fill{height:100%;border-radius:15px;background:#c9a9e3;transition:width .25s ease}
+.stat:nth-of-type(2) .fill{background:#efb5cd}.stat:nth-of-type(3) .fill{background:#9cd0ba}
+.num{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;color:#756584}
+.messages{display:flex;flex-direction:column;gap:7px;min-height:48px;max-height:160px;overflow:auto}
+.msg{background:#f5f0fa;border-radius:12px;padding:9px 11px;font-size:13px;overflow-wrap:anywhere}.msg small{font-weight:bold;color:#8d76a7}
+.msg.alert{background:#f9e1eb}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.buttons button{border:1px solid #dcd0eb;background:#f8f4fd;color:#5d456f;border-radius:12px;padding:8px 11px;font-size:12px;font-weight:700}
+.info{background:#f4f0f9;padding:10px 12px;border-radius:12px;font-size:12px;color:#6d5f80;margin-top:10px}
+footer{padding:18px 0 0;font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:740px){main{padding:18px 15px 25px}header{margin-bottom:18px}.layout{grid-template-columns:1fr;gap:26px}.device{width:min(94%,440px);padding:3.3%}.panel{gap:10px}.card{padding:16px 18px}.hardware{margin-top:27px}.device-wrap{max-width:500px;margin:auto;width:100%}.status i{width:5px;height:5px}}
+
+#home{background:linear-gradient(to bottom,rgba(33,38,27,.3),transparent 25%,transparent 55%,rgba(27,39,32,.28)),url("nubi.png") center/cover no-repeat}
+.status{z-index:3;top:6%;color:#fff;background:#2d3f32cc;border-radius:20px;left:34%;right:34%;padding:1% 0;font-size:2.6cqw;pointer-events:none}
+.greet{top:15%;font-size:4.7cqw;color:#fff;text-shadow:0 1px 5px #253326}
+.pet-zone{top:25%;left:18%;width:64%;height:39%}
+.pet{width:100%;height:100%;background:transparent;animation:none;border-radius:45%;box-shadow:none}
+.pet:after{display:none}.pet.happy{animation:none}.pet.sleep{animation:none}
+.pet-message{top:63%;left:13%;right:13%;min-height:8%;background:#fffaf0f0;border-radius:18px;padding:1% 3%;box-shadow:0 2px 6px #24372c40;font-size:3.3cqw;color:#4e4539}
+.actions{top:74%;left:13%;right:13%;background:#fff7eadd;border-radius:18px;padding:2% 2% 1%;gap:3%}
+.action{color:#4e4539;font-size:2.8cqw}.action .glyph{background:#fffcf5;width:9.8cqw;height:9.8cqw}
+.family-link{bottom:4%;background:#356e5b;color:white}
+#adventure{background:radial-gradient(ellipse at 50% 25%,#fdf8d3,#e5f1d9 59%,#bddecb)}
+.adv-icon{position:absolute;top:14%;left:0;right:0;font-size:9cqw;text-align:center;line-height:1}
+.adv-name{position:absolute;top:23%;left:11%;right:11%;text-align:center;font-size:4.7cqw;font-weight:800;line-height:1.05;color:#305343}
+.adv-text{position:absolute;top:33%;left:13%;right:13%;text-align:center;font-size:3.7cqw;line-height:1.18;color:#344b3b}
+.adv-options{position:absolute;top:54%;left:15%;right:15%;display:grid;gap:2cqw}
+.adv-options button{border:0;border-radius:16px;background:#fffdf1;padding:2.8cqw 2cqw;font-size:3.4cqw;font-weight:700;line-height:1.1;color:#34513e;box-shadow:0 2px 4px #4e6d4530}
+.adv-feedback{position:absolute;top:78%;left:16%;right:16%;font-size:3.0cqw;font-weight:700;line-height:1.12;text-align:center;color:#476044}
+#adventure .back{background:#34725a;bottom:4.5%}
+.earned{display:flex;align-items:center;gap:12px;padding:12px;background:#f8f6df;border-radius:14px;color:#68603d}
+.earned span{font-size:24px}.earned strong{font-size:14px}
+</style></head>
+<body><main>
+<header><div class="brand">nubi<span>pet</span></div><div class="tag">Demo R1 · sin datos reales</div></header>
+<div class="layout">
+<section class="device-wrap" aria-label="Simulación del dispositivo">
+<div class="device"><div class="bezel"><div class="screen" aria-label="Pantalla circular virtual">
+<div class="status"><i></i> MODO PRUEBA</div>
+<section class="page active" id="home">
+<div class="greet">¡Hola, explorador!</div>
+<div class="pet-zone"><button class="pet" id="pet" aria-label="Dar un abrazo a Nubi"></button></div>
+<div class="pet-message" id="pet-message" role="status">Soy Nubi. ¡Vamos a jugar!</div>
+<div class="actions">
+<button class="action" data-action="feed"><span class="glyph">🍓</span><span>Comer</span></button>
+<button class="action" data-action="play"><span class="glyph">🗺️</span><span>Aventura</span></button>
+<button class="action" data-action="rest"><span class="glyph">☾</span><span>Dormir</span></button>
+</div>
+<button class="family-link" id="family-open">♥ Familia</button>
+</section>
+<section class="page" id="adventure">
+<div class="adv-icon" id="adv-icon"></div><div class="adv-name" id="adv-name"></div>
+<div class="adv-text" id="adv-text"></div>
+<div class="adv-options"><button id="choice-0"></button><button id="choice-1"></button></div>
+<div class="adv-feedback" id="adv-feedback" role="status"></div>
+<button class="back" data-home>Volver</button>
+</section>
+<section class="page" id="family">
+<div class="fam-heading">Mi familia ♡</div>
+<div class="fam-note">Mensajes de prueba</div>
+<div class="fam-actions">
+<button data-message="Estoy bien 💛">Estoy bien 💛</button>
+<button data-message="Te quiero 💜">Te quiero 💜</button>
+<button data-message="¿Me llamas?">¿Me llamas?</button>
+</div>
+<div class="fam-reply" id="reply" role="status"></div>
+<button class="back" data-home>Volver</button>
+</section>
+<section class="page" id="sos">
+<div class="sos-heading">Pedir ayuda</div>
+<div class="sos-detail">¿Quieres enviar una alerta de prueba?</div>
+<div class="sos-actions"><button id="sos-confirm">Sí, probar alerta</button><button data-home>Cancelar</button></div>
+</section>
+</div></div></div>
+<div class="hardware"><button id="sos-button">SOS · prueba</button><small>Botón físico simulado</small></div>
+</section>
+<aside class="panel" aria-label="Panel de pruebas familiar">
+<section class="card"><h2>Estado de Nubi</h2>
+<div class="stat"><span>Comida</span><div class="track"><div class="fill" id="food-fill"></div></div><span class="num" id="food-num"></span></div>
+<div class="stat"><span>Alegría</span><div class="track"><div class="fill" id="joy-fill"></div></div><span class="num" id="joy-num"></span></div>
+<div class="stat"><span>Energía</span><div class="track"><div class="fill" id="energy-fill"></div></div><span class="num" id="energy-num"></span></div>
+<p class="small">Nubi no enferma ni pierde progreso por estar sin jugar.</p></section>
+<section class="card"><h2>Colección de aventuras</h2><div class="earned"><span id="star-icon">☆</span><strong id="star-status">La estrella perdida · por descubrir</strong></div><div class="buttons"><button id="open-adventure">Explorar el bosque</button></div></section>
+<section class="card"><h2>Familia · bandeja de prueba</h2><p class="small">Los mensajes se quedan en este simulador.</p><div class="messages" id="inbox" role="log" aria-live="polite"></div><div class="buttons"><button data-reply="¡Yo también te quiero! 💜">Responder con cariño</button><button data-reply="Estoy aquí contigo. 💛">Enviar calma</button></div></section>
+<section class="card"><h2>Localización</h2><div class="info" id="location" role="status">GPS sin conectar. No se ha leído ni transmitido ninguna ubicación.</div><div class="buttons"><button id="gps-test">Probar estado GPS</button></div></section>
+<section class="card"><h2>Pruebas del software</h2><div class="buttons"><button id="hour">Simular 1 hora</button><button id="reset">Reiniciar mascota</button></div><p class="small">La interfaz y la lógica funcionan sin Internet. Las comunicaciones son ficticias.</p></section>
+</aside></div>
+<footer>Nubi Pet Mini &nbsp;·&nbsp; pantalla circular de referencia 466 × 466 &nbsp;·&nbsp; software R1</footer>
+</main><script>
+(function(root,factory){
+  const api=factory();
+  if(typeof module==='object'&&module.exports) module.exports=api; else root.PetCore=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  'use strict';
+  const base=()=>({food:75,joy:80,energy:85,care:0});
+  const valid=p=>p&&['food','joy','energy'].every(k=>Number.isInteger(p[k])&&p[k]>=0&&p[k]<=100)&&Number.isInteger(p.care)&&p.care>=0&&p.care<=65535;
+  const clamp=n=>Math.min(100,Math.max(0,n));
+  function apply(p,action){
+    p=valid(p)?{...p}:base();
+    switch(action){
+      case 'feed':p.food=clamp(p.food+18);p.joy=clamp(p.joy+4);break;
+      case 'play':p.joy=clamp(p.joy+20);p.energy=clamp(p.energy-8);break;
+      case 'rest':p.energy=clamp(p.energy+24);break;
+      case 'hug':p.joy=clamp(p.joy+10);break;
+      case 'hour':p.food=clamp(p.food-4);p.energy=clamp(p.energy-3);return p;
+      default:return p;
+    }
+    p.care=Math.min(65535,p.care+1);return p;
+  }
+  return {base,valid,apply};
+});
+
+(function(root,factory){
+ const api=factory();
+ if(typeof module==='object'&&module.exports)module.exports=api;else root.Adventure=api;
+})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ const chapters=[
+  {icon:'✨',name:'La estrella perdida',text:'Una estrellita cayó del cielo. Hay huellas brillantes junto al río. ¿Qué hacemos?',choices:['Seguir las huellas','Mirar las nubes'],answer:0,hint:'Las huellas brillan en el suelo. ¡Prueba a seguirlas!'},
+  {icon:'🐇',name:'Un pequeño rescate',text:'Un conejito necesita cruzar el arroyo. ¿Qué poder mágico puede crear un puente?',choices:['Hacer crecer plantas','Crear estrellas'],answer:0,hint:'Las estrellas dan luz. ¡Las plantas mágicas pueden formar un puente!'},
+  {icon:'🌼',name:'La flor dormida',text:'La estrella está en una flor cerrada. ¿Cómo podemos despertarla con magia?',choices:['Transformarnos','Crear luz de estrellas'],answer:1,hint:'La flor necesita un poquito de luz mágica.'}
+ ];
+ const base=()=>({step:0,found:false});
+ const valid=s=>s&&Number.isInteger(s.step)&&s.step>=0&&s.step<=chapters.length&&typeof s.found==='boolean'&&(s.step!==chapters.length||s.found);
+ const current=s=>valid(s)&&s.step<chapters.length?chapters[s.step]:null;
+ function choose(s,index){
+  if(!valid(s))s=base();
+  if(s.step===chapters.length)return {state:{...s},feedback:'¡La estrella está a salvo!',advanced:false};
+  const chapter=chapters[s.step];
+  if(index!==chapter.answer)return {state:{...s},feedback:chapter.hint,advanced:false};
+  const step=s.step+1,finished=step===chapters.length;
+  return {state:{step,found:s.found||finished},feedback:finished?'¡Lo conseguimos! La estrella vuelve a brillar.':'¡Muy bien! Sigamos explorando.',advanced:true};
+ }
+ const replay=s=>({step:0,found:valid(s)&&s.found});
+ return {chapters,base,valid,current,choose,replay};
+});
+
+</script><script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const storageKey='nubi.pet.r1';
+let state=PetCore.base(), journey=Adventure.base(), inbox=[], reply='';
+try { const saved=JSON.parse(localStorage.getItem(storageKey)||'null'); if(PetCore.valid(saved))state=saved;const trip=JSON.parse(localStorage.getItem('nubi.adventure.r1')||'null');if(Adventure.valid(trip))journey=trip; } catch {}
+const responses={feed:'¡Ñam, qué rico!',play:'¡Otra aventura!',rest:'Un poquito de descanso…',hug:'¡Un abrazo para ti!',hour:'¡Aquí estoy!'};
+let animTimer;
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));localStorage.setItem('nubi.adventure.r1',JSON.stringify(journey));}catch{}}
+function render(){
+ for(const key of ['food','joy','energy']) { byId(key+'-fill').style.width=state[key]+'%'; byId(key+'-num').textContent=state[key]+'%'; }
+}
+function action(a){state=PetCore.apply(state,a);save();render();byId('pet-message').textContent=responses[a];const p=byId('pet');p.classList.remove('happy','sleep');clearTimeout(animTimer);if(a==='rest'){p.classList.add('sleep');animTimer=setTimeout(()=>p.classList.remove('sleep'),4000);}else if(a!=='hour'){void p.offsetWidth;p.classList.add('happy');animTimer=setTimeout(()=>p.classList.remove('happy'),1400);}}
+function screen(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));}
+function push(text,type='sent'){inbox.push({text,type});if(inbox.length>20)inbox.shift();renderInbox();}
+function renderInbox(){const el=byId('inbox');el.replaceChildren();if(!inbox.length){const p=document.createElement('p');p.className='small';p.textContent='Todavía no hay mensajes de prueba.';el.append(p);}else{for(const item of inbox){const row=document.createElement('div');row.className='msg'+(item.type==='alert'?' alert':'');const lbl=document.createElement('small');lbl.textContent=item.type==='alert'?'ALERTA SIMULADA':item.type==='reply'?'FAMILIA · SIMULADO':'NUBI · SIMULADO';row.append(lbl,document.createElement('br'),document.createTextNode(item.text));el.append(row);}el.scrollTop=el.scrollHeight;}}
+function renderAdventure(feedback=''){
+ const chapter=Adventure.current(journey),done=!chapter;
+ byId('adv-icon').textContent=done?'⭐':chapter.icon;
+ byId('adv-name').textContent=done?'¡Estrella a salvo!':chapter.name;
+ byId('adv-text').textContent=done?'Has devuelto la luz al bosque. ¡Nubi está muy contento!':chapter.text;
+ byId('choice-0').textContent=done?'Volver a explorar':chapter.choices[0];
+ byId('choice-1').textContent=done?'Ir con Nubi':chapter.choices[1];
+ byId('adv-feedback').textContent=feedback;
+ byId('star-icon').textContent=journey.found?'⭐':'☆';
+ byId('star-status').textContent=journey.found?'La estrella perdida · encontrada':'La estrella perdida · por descubrir';
+}
+function openAdventure(){renderAdventure();screen('adventure');}
+function chooseAdventure(index){
+ if(journey.step===Adventure.chapters.length){if(index===0){journey=Adventure.replay(journey);save();renderAdventure();}else screen('home');return;}
+ const result=Adventure.choose(journey,index);journey=result.state;save();
+ renderAdventure(result.advanced?'':result.feedback);
+}
+byId('choice-0').onclick=()=>chooseAdventure(0);
+byId('choice-1').onclick=()=>chooseAdventure(1);
+byId('open-adventure').onclick=openAdventure;
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{action(b.dataset.action);if(b.dataset.action==='play')openAdventure();});
+byId('pet').onclick=()=>action('hug');
+byId('family-open').onclick=()=>screen('family');
+document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>screen('home'));
+document.querySelectorAll('[data-message]').forEach(b=>b.onclick=()=>{push(b.dataset.message);byId('reply').textContent='Mensaje de prueba registrado ✓';});
+document.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>{reply=b.dataset.reply;push(reply,'reply');byId('reply').textContent=reply;screen('family');});
+byId('sos-button').onclick=()=>screen('sos');
+byId('sos-confirm').onclick=()=>{push('Se ha probado el botón SOS. No se contactó con nadie.','alert');byId('pet-message').textContent='Prueba terminada 💛';screen('home');};
+byId('gps-test').onclick=()=>{byId('location').textContent='Prueba correcta: el GPS está sin conectar. No hay posición disponible.';};
+byId('hour').onclick=()=>{action('hour');screen('home');};
+byId('reset').onclick=()=>{state=PetCore.base();journey=Adventure.base();inbox=[];reply='';clearTimeout(animTimer);byId('pet').classList.remove('happy','sleep');byId('reply').textContent='';byId('pet-message').textContent='Soy Nubi. ¡Vamos a jugar!';byId('location').textContent='GPS sin conectar. No se ha leído ni transmitido ninguna ubicación.';save();render();renderAdventure();renderInbox();screen('home');};
+render();renderAdventure();renderInbox();
+</script></body></html>
